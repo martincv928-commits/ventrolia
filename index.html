@@ -329,7 +329,7 @@ var ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catc
 var src=q.get("utm_source")||"";
 try{if(!localStorage.getItem("vt_origen"))localStorage.setItem("vt_origen",JSON.stringify({gclid:(q.get("gclid")||q.get("gbraid")||q.get("wbraid"))?1:0,utm_source:src,utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",ref:ref,bot:bot?1:0,plataforma:"web",ua:ua.slice(0,70)}))}catch(e){}
 var o={};try{o=JSON.parse(localStorage.getItem("vt_origen")||"{}")||{}}catch(e){}
-function ev(n){try{fetch(U,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:K},body:JSON.stringify({sid:sid,ev:n,plataforma:"web",bot:bot,gclid:!!(o.gclid||q.get("gclid")),utm_source:src||o.utm_source||"",ref:ref||o.ref||""})}).catch(function(){})}catch(e){}}
+function ev(n){try{var t=JSON.stringify({sid:sid,ev:n,plataforma:"web",bot:bot,gclid:!!(o.gclid||q.get("gclid")),utm_source:src||o.utm_source||"",ref:ref||o.ref||""});if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([t],{type:"text/plain"})))return;fetch(U,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:t}).catch(function(){})}catch(e){}}
 ev("web_vista");
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a)return;var h=a.getAttribute("href")||"";var n=/v=crear/.test(h)?"web_clic_crear":/v=demo/.test(h)?"web_clic_demo":/v=login/.test(h)?"web_clic_login":/ventrolia\.com\/app\//.test(h)?"web_clic_app":/wa\.me/.test(h)?"web_clic_whatsapp":/play\.google/.test(h)?"web_clic_play":"";if(n)ev(n)},true);
 document.addEventListener("submit",function(){ev("web_solicitud")},true);
