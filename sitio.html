@@ -67,7 +67,14 @@ section.cin{padding:0;overflow:hidden;background:var(--c);color:var(--on)}.tm se
 .tm .gal:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}@media(max-width:820px){.tm .gal:has(>:nth-child(5):last-child){grid-template-columns:1fr 1fr}.tm .gal>:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);margin:0 auto}}
 @media(min-width:821px){.tm .g3:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.tm .g3:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 section.sep{padding:clamp(20px,5vw,60px) 0}section.lib{padding:0}section.bnn{padding-top:clamp(20px,4vw,44px)}
-</style></head><body><i id="vfab-sitio" hidden></i>
+</style><script>/* teléfono con "sitio de escritorio": se acomoda como teléfono */(()=>{if(window.parent!==window)return;const O=new WeakMap(),W=()=>document.documentElement.clientWidth||innerWidth;let K=1;
+const px=(t,k)=>t.replace(/(\d+(?:\.\d+)?)px/g,(m,d)=>Math.round(d*k)+"px"),vw=(t,k)=>t.replace(/(\d*\.?\d+)(d?v[wh])\b/g,(m,d,u)=>(d/k).toFixed(3)+u);
+const uno=e=>{let o=O.get(e);const t=e.textContent;if(K===1&&!o)return;if(o&&o.n===t&&o.k===K)return;if(!o||o.n!==t)o={o:t};const n=K===1?o.o:vw(o.o.replace(/@media[^{]+\{/g,m=>px(m,K)).replace(/@container/g,"@container"),K);o.n=n;o.k=K;O.set(e,o);if(n!==t)e.textContent=n};
+const todo=()=>document.querySelectorAll("style").forEach(uno);
+const mide=()=>{const w=innerWidth,h=innerHeight,s=Math.min(screen.width||9999,screen.height||9999),k=w>=760&&h>w*1.25&&(navigator.maxTouchPoints||0)>0&&(s<=600||h/w>1.66)?w/412:1;if(k===K)return;K=k;todo();document.documentElement.style.zoom=k===1?"":k.toFixed(3)};
+mide();if(K>1){const d=Object.getOwnPropertyDescriptor(window,"innerWidth");if(d&&d.get)Object.defineProperty(window,"innerWidth",{configurable:true,get:()=>Math.round(d.get.call(window)/K)});const mm=matchMedia.bind(window);window.matchMedia=q=>mm(px(String(q),K))}
+new MutationObserver(L=>{if(K>1&&L.some(m=>[...m.addedNodes].some(n=>n.nodeName==="STYLE")))todo()}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+</head><body><i id="vfab-sitio" hidden></i>
 <script src="fab.js"></script>
 <div id="app"><div class="cargando">Cargando…</div></div>
 <script>

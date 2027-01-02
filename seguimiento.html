@@ -101,7 +101,7 @@ const RU_COLOR = { Blanco: "#ffffff", Plata: "#cfd4d8", Gris: "#7d868c", Negro: 
 const RU_CRX = [["Azul marino", /azul marino|azul oscur/], ["Blanco", /blanc/], ["Plata", /plata|platead/], ["Gris", /gris/], ["Negro", /negr/], ["Vino", /vino|guinda|tinto/], ["Rojo", /roj/], ["Azul", /azul/], ["Verde", /verde/], ["Amarillo", /amarill/], ["Naranja", /naranj/], ["Arena", /arena|beige|dorad|champa/], ["Café", /cafe|marron/]];
 function ruColorDe(txt) { const a = ruNorma(txt); const x = RU_CRX.find(z => z[1].test(a)); return x ? RU_COLOR[x[0]] : ""; }
 const ruVehTipo = v => (v && RU_TIPO[v.tipo] ? v.tipo : ruTipo((v && v.modelo || "") + " " + (v && v.n || ""))) || "furgon";
-function ruVehHtml(v, base) { v = v || {}; const f = ruUrl(v.foto); if (f) return `<img class="rucar${v.fondo ? " ff" : ""}" src="${ruE(f)}" alt="">`; const t = ruVehTipo(v), co = ruHex(v.color, "#ffffff"); return `<span class="ru3d" style="--vc:${co};--vm:url(${base}mapa/m-${t}.webp)"><img src="${base}mapa/c-${t}.webp" alt="" onerror="this.parentNode.classList.add('no')"><i></i></span>`; }
+function ruVehHtml(v, base) { v = v || {}; const f = ruUrl(v.foto); if (f) return `<img class="rucar${v.fondo ? " ff" : ""}" src="${ruE(f)}" alt="">`; const t = ruVehTipo(v), co = ruHex(v.color, "#ffffff"); return `<span class="ru3d" style="--vc:${co};--vm:url(${(window.VT_MSK || {})["m-" + t] || base + "mapa/m-" + t + ".webp"})"><img src="${base}mapa/c-${t}.webp" alt="" onerror="this.parentNode.classList.add('no')"><i></i></span>`; }
 const ruVehNom = v => v ? (v.n || v.modelo || RU_TIPO[ruVehTipo(v)]) : "";
 // Página que ve el cliente (o la sucursal que recibe): diseño nuevo
 const SG = { M: null, mk: null, dm: null, k: "", pos: null, abre: "", vis: {}, cal: 0, ok: null, quien: "" };

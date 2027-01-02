@@ -1,0 +1,4 @@
+recorte.onnx: U2-Net (version ligera), licencia Apache 2.0, github.com/xuebinqin/U-2-Net
+ort.js y ort-wasm-simd-threaded: ONNX Runtime Web 1.20.1, licencia MIT, Microsoft
+
+MediaPipe Tasks Vision (vision_bundle.mjs, vision_wasm_internal.js/.wasm) y modelos partes.tflite, cuerpo.task, cara.task: Google, licencia Apache 2.0.
